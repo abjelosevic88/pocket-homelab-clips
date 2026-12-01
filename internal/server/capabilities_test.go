@@ -16,6 +16,7 @@ import (
 // Pocket Search hold here (the fake Core in peruser_test.go answers them).
 var linkScopes = map[string]string{
 	"search": core.ScopeSearch, "day": core.ScopeDay, "widget": core.ScopeWidget, "capture": core.ScopeCapture,
+	"records": core.ScopeRecords, // Pocket Insights (records_test.go)
 }
 
 func (h *peruserHarness) count(table string, uid int64) int {
@@ -389,7 +390,7 @@ func TestManifestCapabilities(t *testing.T) {
 		}
 		offers[o.Scope] = true
 	}
-	for _, scope := range []string{core.ScopeSearch, core.ScopeWidget, core.ScopeCapture, core.ScopeMoveExport, core.ScopeMoveImport} {
+	for _, scope := range []string{core.ScopeSearch, core.ScopeWidget, core.ScopeCapture, core.ScopeMoveExport, core.ScopeMoveImport, core.ScopeRecords} {
 		if !offers[scope] {
 			t.Errorf("no offer for %s: %+v", scope, m.Offers)
 		}

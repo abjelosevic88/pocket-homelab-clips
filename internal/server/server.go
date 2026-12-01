@@ -149,6 +149,8 @@ func (s *Server) registerWithCore(ctx context.Context) error {
 		Portable: portable,
 		// Search, widget and quick capture for snippets only (links.go); Register adds the pocket:* offers.
 		Capabilities: capabilities,
+		// Pocket Insights reads the listed fields only (records.go).
+		Offers: []core.Offer{records.Offer()},
 	}
 	// Ask Core for a relying-party client so "Sign in with Pocket Core" needs no configuration.
 	if s.cfg.BaseURL != "" {
@@ -311,6 +313,8 @@ func (s *Server) Router() http.Handler {
 			r.Get("/export", s.handleExport)
 			r.Post("/import", s.handleImport)
 			r.Get(strings.TrimPrefix(core.PortablePath, "/api/v1"), portable.Handler())
+			// Pocket Insights: the listed fields only (records.go), under pocket:records.
+			r.Get(strings.TrimPrefix(core.RecordsPath, "/api/v1"), s.handleRecords)
 
 			// What Pocket Search and Hub ask every app (capabilities in links.go): snippets only.
 			r.Get(strings.TrimPrefix(core.SearchPath, "/api/v1"), core.SearchHandler(s.pocketSearch))

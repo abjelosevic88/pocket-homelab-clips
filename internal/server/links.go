@@ -36,13 +36,13 @@ var capabilities = core.Capabilities{
 var errLinkScope = errors.New("outside the link's scope")
 
 // linkAllows reports whether a pcx_ link token with these scopes may make
-// this request: Pocket Move's routes and the capability routes, each with its
-// own scope, and who the link acts for.
+// this request: Pocket Move's routes, the capability routes and the records
+// route (pocket:records), each with its own scope, and who the link acts for.
 func linkAllows(scopes []string, r *http.Request) bool {
 	if r.Method == http.MethodGet && r.URL.Path == "/api/v1/auth/me" {
 		return true
 	}
-	return portable.LinkAllows(scopes, r) || capabilities.LinkAllows(scopes, r)
+	return portable.LinkAllows(scopes, r) || capabilities.LinkAllows(scopes, r) || records.LinkAllows(scopes, r)
 }
 
 // linkUser validates a pcx_ token and maps it to the person it acts for.
